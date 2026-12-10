@@ -27,11 +27,12 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Preparar el SDK de Android
-        uses: android-actions/setup-android@v3
-
-      - name: Instalar la plataforma Android 37
-        run: sdkmanager "platforms;android-37"
+      - name: Preparar el SDK de Android (ya viene en GitHub)
+        run: |
+          set +o pipefail
+          SDKM=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -1)
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-37"
 
       - name: Instalar dependencias y copiar la app web al proyecto Android
         run: |
