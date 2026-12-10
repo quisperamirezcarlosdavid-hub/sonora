@@ -32,7 +32,7 @@ jobs:
           set +o pipefail
           SDKM=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -1)
           yes | "$SDKM" --licenses > /dev/null || true
-          "$SDKM" "platforms;android-37"
+          "$SDKM" --list 2>/dev/null | grep -E "platforms;android-3[5-9]" || true
 
       - name: Instalar dependencias y copiar la app web al proyecto Android
         run: |
